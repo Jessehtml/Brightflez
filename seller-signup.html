@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blightflez - Seller Sign Up</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Blightflez</div>
+        <ul class="nav-links">
+            <li><a href="blightflezmainpage.html">Home</a></li>
+            <li><a href="info.html">Info</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+
+    <main class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <h1>Become a Seller</h1>
+                <p>Start selling on Blightflez today</p>
+            </div>
+
+            <form class="login-form" id="seller-signup-form">
+                <div class="form-group">
+                    <label for="shop-name">Shop Name</label>
+                    <input type="text" id="shop-name" name="shop-name" placeholder="Your shop name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Create a password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Business Category</label>
+                    <select id="category" name="category" required>
+                        <option value="">Select a category</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="clothing">Clothing & Apparel</option>
+                        <option value="home">Home & Garden</option>
+                        <option value="beauty">Beauty & Health</option>
+                        <option value="food">Food & Beverages</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="terms" required>
+                        <span>I agree to the <a href="#">Seller Terms</a> and <a href="#">Privacy Policy</a></span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-login">Create Seller Account</button>
+            </form>
+
+            <div class="login-footer">
+                <p>Already have a seller account? <a href="login.html" class="signup-link">Sign in</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Blightflez.</p>
+    </footer>
+
+    <script>
+        document.getElementById('seller-signup-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const shopName = document.getElementById('shop-name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const category = document.getElementById('category').value;
+            
+            try {
+                const res = await fetch('/api/auth/seller-register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ shopName, email, password, category })
+                });
+                
+                const data = await res.json();
+                
+                if (res.ok) {
+                    alert('Seller account created! Please login.');
+                    window.location.href = 'login.html';
+                } else {
+                    alert(data.error || 'Error creating account');
+                }
+            } catch (error) {
+                alert('Something went wrong. Please try again.');
+            }
+        });
+    </script>
+</body>
+</html>
